@@ -1,4 +1,5 @@
 using _Project.Develop.Runtime.UI.Core;
+using _Project.Develop.Runtime.Gameplay.States;
 using UnityEngine;
 
 namespace _Project.Develop.Runtime.UI.Gameplay
@@ -20,5 +21,13 @@ namespace _Project.Develop.Runtime.UI.Gameplay
         }
 
         protected override Transform PopupLayer => _uiRoot.PopupsLayer;
+
+        public GameResultPopupPresenter OpenGameResultPopup(LevelEndState result)
+        {
+            GameResultPopupView view = ViewsFactory.Create<GameResultPopupView>(ViewIDs.GameResultPopup, PopupLayer);
+            GameResultPopupPresenter popup = _gameplayPresentersFactory.CreateGameResultPopupPresenter(view, result);
+            OnPopupCreated(popup, view, result.ReturnToMenu);
+            return popup;
+        }
     }
 }

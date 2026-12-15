@@ -4,6 +4,7 @@ using _Project.Develop.Runtime.Meta.Features.Wallet;
 using _Project.Develop.Runtime.Gameplay.States;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.UI.CommonViews;
+using _Project.Develop.Runtime.Utilities.CoroutinesManagement;
 
 namespace _Project.Develop.Runtime.UI.Gameplay
 {
@@ -15,7 +16,13 @@ namespace _Project.Develop.Runtime.UI.Gameplay
 
         public GameplayScreenPresenter CreateGameplayScreenPresenter(GameplayScreenView view)
         {
-            return new GameplayScreenPresenter(view, this);
+            return new GameplayScreenPresenter(view, this,
+                _container.Resolve<GameplayStatesContext>(), _container.Resolve<GameplayPopupService>());
+        }
+
+        public GameResultPopupPresenter CreateGameResultPopupPresenter(GameResultPopupView view, LevelEndState result)
+        {
+            return new GameResultPopupPresenter(_container.Resolve<ICoroutinesPerformer>(), view, result);
         }
 
         public TowerHealthPresenter CreateTowerHealthPresenter(TextView view)

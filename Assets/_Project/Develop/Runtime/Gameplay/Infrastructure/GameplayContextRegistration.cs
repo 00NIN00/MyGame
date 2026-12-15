@@ -10,6 +10,7 @@ using _Project.Develop.Runtime.Meta.Features.Wallet;
 using _Project.Develop.Runtime.Utilities.AssetsManagement;
 using _Project.Develop.Runtime.Utilities.ConfigsManagement;
 using _Project.Develop.Runtime.UI.Core;
+using _Project.Develop.Runtime.UI;
 using _Project.Develop.Runtime.UI.Gameplay;
 using UnityEngine;
 
@@ -35,9 +36,11 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
             container.RegisterAsSingle(CreateLevelStartState);
             container.RegisterAsSingle(CreateStagesFactory);
             container.RegisterAsSingle(CreateStageProviderService);
+            container.RegisterAsSingle(CreateGameplayStatesFactory);
             container.RegisterAsSingle(CreateGameplayStatesContext);
             container.RegisterAsSingle(CreateGameplayUIRoot).NonLazy();
             container.RegisterAsSingle(CreateGameplayPresentersFactory);
+            container.RegisterAsSingle(CreateGameplayPopupService);
             container.RegisterAsSingle(CreateGameplayScreenPresenter).NonLazy();
         }
 
@@ -51,6 +54,15 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
         private static GameplayPresentersFactory CreateGameplayPresentersFactory(DIContainer container)
         {
             return new GameplayPresentersFactory(container);
+        }
+
+        private static GameplayPopupService CreateGameplayPopupService(DIContainer container)
+        {
+            return new GameplayPopupService(
+                container.Resolve<ViewsFactory>(),
+                container.Resolve<ProjectPresentsFactory>(),
+                container.Resolve<GameplayUIRoot>(),
+                container.Resolve<GameplayPresentersFactory>());
         }
 
         private static GameplayScreenPresenter CreateGameplayScreenPresenter(DIContainer container)
@@ -132,11 +144,14 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
             return new StageProviderService(container.Resolve<LevelConfig>(), container.Resolve<StagesFactory>());
         }
 
+        private static GameplayStatesFactory CreateGameplayStatesFactory(DIContainer container)
+        {
+            return new GameplayStatesFactory(container);
+        }
+
         private static GameplayStatesContext CreateGameplayStatesContext(DIContainer container)
         {
-            GameplayStateMachine stateMachine = GameplayStatesFactory.CreateGameplayStateMachine(
-                container.Resolve<LevelStartState>(),
-                container.Resolve<StageProviderService>());
+            GameplayStateMachine stateMachine = container.Resolve<GameplayStatesFactory>().CreateGameplayStateMachine();
             return new GameplayStatesContext(stateMachine);
         }
     }

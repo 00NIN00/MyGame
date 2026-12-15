@@ -13,22 +13,22 @@ namespace _Project.Develop.Runtime.UI.MainMenu
         
         [field:SerializeField] public IconTextListView WalletView { get; private set; }
         [field:SerializeField] public TextAndTextListView OutcomesCounter { get; private set; }
-        [SerializeField] private Button _openLevelsMenuButton;
+        [SerializeField] private Button _startGameButton;
         [SerializeField] private Button _resetButton;
 
         private void OnEnable()
         {
-            _openLevelsMenuButton.onClick.AddListener(OnStartGameMenuButtonClicked);
+            _startGameButton.onClick.AddListener(OnStartGameButtonClicked);
             _resetButton.onClick.AddListener(OnResetButtonClicked);
         }
 
         private void OnDisable()
         {
-            _openLevelsMenuButton.onClick.RemoveListener(OnStartGameMenuButtonClicked);
+            _startGameButton.onClick.RemoveListener(OnStartGameButtonClicked);
             _resetButton.onClick.RemoveListener(OnResetButtonClicked);
         }
 
-        private void OnStartGameMenuButtonClicked() => StartGameButtonClicked?.Invoke();
+        private void OnStartGameButtonClicked() => StartGameButtonClicked?.Invoke();
         private void OnResetButtonClicked() =>  ResetButtonClicked?.Invoke();
     }
 }

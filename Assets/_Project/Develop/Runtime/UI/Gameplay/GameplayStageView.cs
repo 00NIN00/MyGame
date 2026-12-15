@@ -14,6 +14,7 @@ namespace _Project.Develop.Runtime.UI.Gameplay
         [SerializeField] private TMP_Text _stageText;
 
         public void SetContinueVisible(bool visible) => _continueButton.gameObject.SetActive(visible);
+
         public void SetText(string text) => _stageText.text = text;
 
         private void OnEnable() => _continueButton.onClick.AddListener(OnContinueClicked);

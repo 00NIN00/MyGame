@@ -12,9 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4216730093e04dae8edbf5485874708b, type: 3}
   m_Name: ConfigLevel 1
   m_EditorClassIdentifier: 
-  _towerHealth: 100
+  _towerHealth: 200
+  _winGold: 100
+  _shotRadius: 1.5
+  _shotDamage: 25
+  _mineCost: 25
+  _mineTriggerRadius: 1
+  _mineExplosionRadius: 2
+  _mineDamage: 25
   _stageConfigs:
-  - {fileID: 11400000, guid: fd6d554ce2ee4168bc77c4b78d7103dc, type: 2}
   - {fileID: 11400000, guid: 58ff9b66bf63428196e7a0c363ac0917, type: 2}
+  - {fileID: 11400000, guid: fd6d554ce2ee4168bc77c4b78d7103dc, type: 2}
   - {fileID: 11400000, guid: 19ac4b0bcf734f18bb5ac88ee1a90be2, type: 2}
   - {fileID: 11400000, guid: fd6d554ce2ee4168bc77c4b78d7103dc, type: 2}

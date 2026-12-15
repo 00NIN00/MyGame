@@ -15,12 +15,11 @@ namespace _Project.Develop.Runtime.UI.Core
             {ViewIDs.CurrentView, "UI/Wallet/CurrencyView"},
             {ViewIDs.MainMenuScreen, "UI/MainMenu/MainMenuScreenView"},
             {ViewIDs.TestPopup, "UI/TestPopup"},
-            {ViewIDs.LevelTile, "UI/LevelsMenuPopup/LevelTile"},
-            {ViewIDs.LevelsMenuPopup, "UI/LevelsMenuPopup/LevelsMenuPopup"},
             {ViewIDs.OutcomesView, "UI/OutcomesCounter/OutcomesView"},
             {ViewIDs.ResetPopupView, "UI/ResetPopup/ResetPopup"},
             {ViewIDs.TextPopupView, "UI/TextPopup/TextPopup"},
             {ViewIDs.GameplayScreen, "UI/Gameplay/GameplayScreenView"},
+            {ViewIDs.GameResultPopup, "UI/Gameplay/GameResultPopup"},
         };
         
         public ViewsFactory(ResourcesAssetsLouder resourcesAssetsLouder)

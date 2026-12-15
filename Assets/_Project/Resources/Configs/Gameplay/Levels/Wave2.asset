@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c283c3dba34543d88b08d464f838a692, type: 3}
   m_Name: Wave2
   m_EditorClassIdentifier: 
+  _enemyConfig: {fileID: 11400000, guid: bb1ff4ec29b7418f9f0ac15d1987df2e, type: 2}
   _enemyCount: 1
   _spawnRadius: 5
   _spawnInterval: 1

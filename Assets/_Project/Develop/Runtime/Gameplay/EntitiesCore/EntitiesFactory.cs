@@ -8,6 +8,8 @@ using _Project.Develop.Runtime.Utilities.Reactive;
 using UnityEngine;
 using System.Collections.Generic;
 using _Project.Develop.Runtime.Configs.Gameplay.Levels;
+using _Project.Develop.Runtime.Configs.Gameplay.Entities;
+using System;
 
 namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 {
@@ -49,15 +51,18 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
             return mine;
         }
 
-        public Entity CreateEnemy(Vector3 position, Entity tower)
+        public Entity CreateEnemy(Vector3 position, Entity tower, EnemyConfig config)
         {
-            Entity enemy = CreateDamageableEntity(25f);
+            if (config == null)
+                throw new ArgumentNullException(nameof(config));
+
+            Entity enemy = CreateDamageableEntity(config.MaxHealth);
             enemy
                 .AddEnemyTag()
                 .AddCurrentTarget(new ReactiveVariable<Entity>(tower))
-                .AddMoveSpeed(new ReactiveVariable<float>(2f))
-                .AddExplosionDistance(new ReactiveVariable<float>(1.5f))
-                .AddExplosionDamage(new ReactiveVariable<float>(25f))
+                .AddMoveSpeed(new ReactiveVariable<float>(config.MoveSpeed))
+                .AddExplosionDistance(new ReactiveVariable<float>(config.ExplosionDistance))
+                .AddExplosionDamage(new ReactiveVariable<float>(config.ExplosionDamage))
                 .AddMustSelfRelease(new CompositeCondition().Add(new FuncCondition(() => enemy.IsDead.Value)))
                 .AddSystem(new EnemyMovementSystem())
                 .AddSystem(new EnemyAttackSystem())

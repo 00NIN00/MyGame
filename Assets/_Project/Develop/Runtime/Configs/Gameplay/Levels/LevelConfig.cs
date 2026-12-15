@@ -8,6 +8,7 @@ namespace _Project.Develop.Runtime.Configs.Gameplay.Levels
     public class LevelConfig : ScriptableObject
     {
         [SerializeField, Min(1)] private int _towerHealth = 100;
+        [SerializeField, Min(1)] private int _winGold = 100;
         [SerializeField, Min(0.1f)] private float _shotRadius = 1.5f;
         [SerializeField, Min(1)] private float _shotDamage = 25f;
         [SerializeField, Min(1)] private int _mineCost = 25;
@@ -17,6 +18,7 @@ namespace _Project.Develop.Runtime.Configs.Gameplay.Levels
         [SerializeField] private List<StageConfig> _stageConfigs;
         
         public int TowerHealth => _towerHealth;
+        public int WinGold => _winGold;
         public float ShotRadius => _shotRadius;
         public float ShotDamage => _shotDamage;
         public int MineCost => _mineCost;

@@ -567,7 +567,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <WalletView>k__BackingField: {fileID: 8233374424775100148}
   <OutcomesCounter>k__BackingField: {fileID: 5322211652985512453}
-  _openLevelsMenuButton: {fileID: 8861940822061580281}
+  _startGameButton: {fileID: 8861940822061580281}
   _resetButton: {fileID: 6848054782818074392}
 --- !u!222 &7759903492117771117
 CanvasRenderer:

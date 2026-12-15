@@ -38,11 +38,10 @@ namespace _Project.Develop.Runtime.UI.Gameplay
 
         private void UpdateView()
         {
-            bool inProcess = _context.ActiveState is StageProcessState;
-            _view.SetContinueVisible(inProcess && _stages.CurrentStage is RestStage && !_stages.IsCompleted);
+            _view.SetContinueVisible(_context.ActiveState is StageProcessState &&
+                _stages.CurrentStage is RestStage && !_stages.IsCompleted);
             _view.SetText(_context.ActiveState switch
             {
-                LevelEndState end => end.Won ? "Победа" : "Поражение",
                 StageProcessState when _stages.CurrentStage is WaveStage => $"Волна {_stages.WaveNumber}",
                 StageProcessState when _stages.CanPlaceMine() =>
                     $"Отдых   Золото: {_gold.Value}   Мина: {_mineCost} (ЛКМ)",

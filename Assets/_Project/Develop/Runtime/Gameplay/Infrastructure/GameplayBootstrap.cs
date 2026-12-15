@@ -42,10 +42,9 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
         private void Update()
         {
             if (_gameplayStatesContext?.ActiveState is not LevelEndState)
-            {
                 _entitiesLiveContext?.Update(Time.deltaTime);
-                _gameplayStatesContext?.Update(Time.deltaTime);
-            }
+
+            _gameplayStatesContext?.Update(Time.deltaTime);
         }
 
         // Let EventSystem process the current pointer position before checking for field clicks.

@@ -46,7 +46,7 @@ namespace _Project.Develop.Runtime.Gameplay.States
                 float angle = _startAngle + 2f * Mathf.PI * _spawned / _wave.EnemyCount;
                 Vector3 direction = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
                 Vector3 position = _tower.Transform.position + direction * _wave.SpawnRadius;
-                _enemies.Add(_factory.CreateEnemy(position, _tower));
+                _enemies.Add(_factory.CreateEnemy(position, _tower, _wave.EnemyConfig));
                 _spawned++;
                 _timeToSpawn += _wave.SpawnInterval;
             }

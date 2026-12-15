@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using _Project.Develop.Runtime.UI.LevelsMenuPopup;
 using _Project.Develop.Runtime.UI.TextPopup;
 using UnityEngine;
 
@@ -23,27 +22,6 @@ namespace _Project.Develop.Runtime.UI.Core
 
          protected abstract Transform PopupLayer { get; }
          
-         // public TestPopupPresenter OpenLevelsMenuPopup(Action closedCallback = null)
-         // {
-         //     TestPopupView view = ViewsFactory.Create<TestPopupView>(ViewIDs.TestPopup,  PopupLayer);
-         //     
-         //     TestPopupPresenter popup = _presentsFactory.CreateTestPopupPresenter(view);
-         //     
-         //     OnPopupCreated(popup, view, closedCallback);
-         //     return popup;
-         // }
-
-         public LevelsMenuPopupPresenter OpenLevelsMenuPopup()
-         {
-             LevelsMenuPopupView view = ViewsFactory.Create<LevelsMenuPopupView>(ViewIDs.LevelsMenuPopup, PopupLayer);
-             
-             LevelsMenuPopupPresenter popup = _presentsFactory.CreateLevelsMenuPopupPresenter(view);
-             
-             OnPopupCreated(popup, view);
-             
-             return popup;
-         }
-         
          public TextPopupPresenter OpenTextPopup(string text)
          {
              TextPopupView view = ViewsFactory.Create<TextPopupView>(ViewIDs.TextPopupView, PopupLayer);
@@ -63,10 +41,12 @@ namespace _Project.Develop.Runtime.UI.Core
              
              popup.Hide(() =>
              {
-                 _presenterToInfo[popup].CloseCallback?.Invoke();
+                 Action closeCallback = _presenterToInfo[popup].CloseCallback;
                  
                  DisposeFor(popup);
                  _presenterToInfo.Remove(popup);
+
+                 closeCallback?.Invoke();
              });
          }
 

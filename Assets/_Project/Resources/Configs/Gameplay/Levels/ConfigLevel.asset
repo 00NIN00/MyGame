@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ConfigLevel
   m_EditorClassIdentifier: 
   _towerHealth: 100
+  _winGold: 100
   _shotRadius: 1.5
   _shotDamage: 25
   _mineCost: 25

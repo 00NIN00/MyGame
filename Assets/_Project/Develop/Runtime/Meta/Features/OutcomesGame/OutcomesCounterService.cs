@@ -4,6 +4,7 @@ using _Project.Develop.Runtime.Utilities.DataManagement;
 using System.Collections.Generic;
 using System.Linq;
 using _Project.Develop.Runtime.Utilities.Reactive;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.Meta.Features.OutcomesGame
 {
@@ -30,10 +31,10 @@ namespace _Project.Develop.Runtime.Meta.Features.OutcomesGame
         
         public IReadOnlyReactiveValue<int> GetOutcomes(OutcomesType type) => _counter[type];
 
-        public void AddOutcome(OutcomesType type)
+        public Coroutine AddOutcome(OutcomesType type)
         {
             _counter[type].Value++;
-            Save();
+            return Save();
         }
 
         public void Reset()
@@ -44,7 +45,7 @@ namespace _Project.Develop.Runtime.Meta.Features.OutcomesGame
             Save();
         }
 
-        private void Save()
+        private Coroutine Save()
             => _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
 
         public void ReadFrom(PlayerData data)
